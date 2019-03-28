@@ -9,11 +9,47 @@ Here, data (including datasets of tens of millions of cells) is clustered using 
 # Setup
 
 
-## Download scripts
-https://github.com/sydneycytometry/CAPX
-https://github.com/sydneycytometry/CytoTools
-https://github.com/sydneycytometry/AutoGraph
+### Download scripts
+
+
+Main script: https://github.com/sydneycytometry/CAPX
+
+Supplementary scripts: https://github.com/sydneycytometry/CytoTools
+
+Addition plotting scripts: https://github.com/sydneycytometry/AutoGraph
 
 For more information on using R and RStudio, please see https://sydneycytometry.org.au/usingr.
 
-## Installation
+### Installation
+
+
+
+    ### 1.1 - Install packages (if not already installed) from CRAN
+            
+            ## From CRAN (required)
+                if(!require('plyr')) {install.packages('plyr')}
+                if(!require('data.table')) {install.packages('data.table')}
+                if(!require('rstudioapi')) {install.packages('rstudioapi')}
+                if(!require('devtools')){install.packages("devtools")}
+            
+            ## From CRAN (required for clustering and tSNE)
+                if(!require('FlowSOM')) {source("https://bioconductor.org/biocLite.R") # for running FlowSOM ### POSSIBLY INSTALL FROM GITHUB
+                  biocLite('FlowSOM')} 
+                if(!require('Rtsne')) {install.packages("Rtsne")} # for running tSNE
+
+            ## From CRAN (only required for plotting -- if installation unsuccessful, set Run_tSNEplots and Run_ClusterPlots to 0)
+                if (!require("ggplot2")){install.packages("ggplot2")} # for plotting tSNE graphs
+                if (!require("colorRamps")){install.packages("colorRamps")} # for colour scheme management
+                if (!require("ggthemes")){install.packages("ggthemes")} # for plot themes
+                if (!require("scales")){install.packages("scales")} # for re-scaling if necessary
+
+            ## From Bioconductor (required)
+                if(!require('flowViz')) {source("https://bioconductor.org/biocLite.R") 
+                  biocLite('flowViz')}
+                if(!require('flowCore')) {source("https://bioconductor.org/biocLite.R") 
+                  biocLite('flowCore')}
+                if(!require('Biobase')) {source("https://bioconductor.org/biocLite.R") 
+                  biocLite('Biobase')}
+    
+            ## From Github repositories
+                #if(!require('Rphenograph')){devtools::install_github("JinmiaoChenLab/Rphenograph")} # not required
