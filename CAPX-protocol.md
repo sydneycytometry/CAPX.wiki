@@ -14,7 +14,9 @@ https://github.com/sydneycytometry/AutoGraph
 
 
 ## Installation
-` ### 1.1 - Install packages (if not already installed) from CRAN
+` 
+
+### 1.1 - Install packages (if not already installed) from CRAN
             
             ## From CRAN (required)
                 if(!require('plyr')) {install.packages('plyr')}
