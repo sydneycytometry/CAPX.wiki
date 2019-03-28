@@ -14,8 +14,7 @@ https://github.com/sydneycytometry/AutoGraph
 
 
 ## Installation
-`
-    ### 1.1 - Install packages (if not already installed) from CRAN
+`### 1.1 - Install packages (if not already installed) from CRAN
             
             ## From CRAN (required)
                 if(!require('plyr')) {install.packages('plyr')}
@@ -43,5 +42,4 @@ https://github.com/sydneycytometry/AutoGraph
                   biocLite('Biobase')}
     
             ## From Github repositories
-                #if(!require('Rphenograph')){devtools::install_github("JinmiaoChenLab/Rphenograph")} # not required
-`
+                #if(!require('Rphenograph')){devtools::install_github("JinmiaoChenLab/Rphenograph")} # not required`
