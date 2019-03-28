@@ -21,6 +21,8 @@ Addition plotting scripts: https://github.com/sydneycytometry/AutoGraph
 
 ### 1. Installation and loading packages
 
+In section 1, we will install the relevant packages (1.1), load those packages (1.2), and then set the working directory (1.3). 
+
 Run the following (preferably one line at a time) to install the relevant packages.
 
     ### 1.1 - Install packages (if not already installed) from CRAN
@@ -86,9 +88,6 @@ Once the packages are loaded, you can automatically set the working directory (i
             
 
 If, for some reason, the above script does not work, you can run the following to _manually_ set the working directory.
-
-
-    ### 1.5 - Set working directory and assign as 'PrimaryDirectory'
                 
             ## Use this to manually set the working directory
                 setwd("/Users/Tom/Desktop/Experiment")                          # Set your working directory here (e.g. "/Users/Tom/Desktop/") -- press tab when selected after the '/' to see options
@@ -99,6 +98,17 @@ If, for some reason, the above script does not work, you can run the following t
 
 
 ### 2. User input - data input and cleanup
+
+
+
+
+    ### 2.1 - Read data into workspace
+            
+            ## Use to list the .fcs or .csv files in the working directory -- important, the only FCS/CSV file in the directory should be the one desired for analysis. If more than one are found, only the first file will be used
+                list.files(path=PrimaryDirectory, pattern = ".fcs")     # see a list of FCS files
+                list.files(path=PrimaryDirectory, pattern = ".csv")     # see a list of CSV files
+
+
 
 
 ### 3. User input - data management and preferences
