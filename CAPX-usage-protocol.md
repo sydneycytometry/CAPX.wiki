@@ -1,5 +1,4 @@
 # Introduction
-***
 
 The Cytometry Analysis Pipeline for large and compleX datasets (CAPX) is workflow for discovery analysis of high-dimensional cytometry data. Specifically the CAPX workflow is provided here as a set of scripts that bring together existing clustering and data visualisation tools into a single pipeline. This is used as an analysis pipeline at the Sydney Cytometry facility for high-dimensional flow and mass cytometry data. This same approach can be undertaken largely in FlowJo or cytofkit (see https://sydneycytometry.org.au/capx for more information).
 
@@ -8,21 +7,21 @@ Here, data (including datasets of tens of millions of cells) is clustered using 
 
 # Setup
 
+### Running the code in R studio
+
+The CAPX and CytoTools scripts are designed to be run in a modular fashion in R studio -- i.e. a segment is executed, the output is reviewed, and then the next segment is run. For more information on using R and RStudio, please see https://sydneycytometry.org.au/usingr.
 
 ### Download scripts
 
-
 Main script: https://github.com/sydneycytometry/CAPX
-
 Supplementary scripts: https://github.com/sydneycytometry/CytoTools
-
 Addition plotting scripts: https://github.com/sydneycytometry/AutoGraph
 
-For more information on using R and RStudio, please see https://sydneycytometry.org.au/usingr.
+# Running the CAPX script
 
-### Installation
+### 1. Installation and loading packages
 
-
+Run the following (preferably one line at a time) to install the relevant packages.
 
     ### 1.1 - Install packages (if not already installed) from CRAN
             
@@ -53,3 +52,61 @@ For more information on using R and RStudio, please see https://sydneycytometry.
     
             ## From Github repositories
                 #if(!require('Rphenograph')){devtools::install_github("JinmiaoChenLab/Rphenograph")} # not required
+
+
+After the packages have been installed, run each of the following lines to load the relevant packages.
+
+
+    ### 1.4 Load packages       
+                library('plyr')
+                library('data.table')
+                library('rstudioapi')
+                library('devtools')
+                library('FlowSOM') ###
+                library('Rtsne')
+                library('ggplot2')
+                library('colorRamps')
+                library('ggthemes')
+                library('scales')
+                library('flowCore') ###
+                library('Biobase')
+                library('flowViz') ### matrixStats
+
+Once the packages are loaded, you can automatically set the working directory (i.e. where R will look for files) to wherever your CAPX R script is located.
+
+
+    ### 1.5 - Set working directory and assign as 'PrimaryDirectory'
+    
+            ## In order for this to work, a) rstudioapi must be installed and b) the location of this .r script must be in your desired working directory
+                dirname(rstudioapi::getActiveDocumentContext()$path)            # Finds the directory where this script is located
+                setwd(dirname(rstudioapi::getActiveDocumentContext()$path))     # Sets the working directory to where the script is located
+                getwd()
+                PrimaryDirectory <- getwd()
+                PrimaryDirectory
+            
+
+If, for some reason, the above script does not work, you can run the following to _manually_ set the working directory.
+
+
+    ### 1.5 - Set working directory and assign as 'PrimaryDirectory'
+                
+            ## Use this to manually set the working directory
+                setwd("/Users/Tom/Desktop/Experiment")                          # Set your working directory here (e.g. "/Users/Tom/Desktop/") -- press tab when selected after the '/' to see options
+                getwd()                                                         # Check your working directory has changed correctly
+                PrimaryDirectory <- getwd()                                     # Assign the working directory as 'PrimaryDirectory'
+                PrimaryDirectory
+            
+
+
+### 2. User input - data input and cleanup
+
+
+### 3. User input - data management and preferences
+
+
+### 4. User input - clustering and dimensionality reduction preferences
+
+
+### END USER INPUT
+
+
